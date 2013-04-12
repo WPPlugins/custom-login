@@ -1,431 +1,158 @@
+# Translation of the WordPress plugin Custom Login 0.8 by Austin Passy.
+# Copyright (C) 2010 Austin Passy
+# This file is distributed under the same license as the Custom Login package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2010.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom Login 3.0\n"
-"POT-Creation-Date: 2015-01-13 18:54-0800\n"
-"PO-Revision-Date: 2015-01-13 18:55-0800\n"
-"Last-Translator: \n"
+"Project-Id-Version: Custom Login\n"
+"Report-Msgid-Bugs-To: http://wordpress.org/tag/custom-login\n"
+"POT-Creation-Date: 2010-09-16 22:04+0000\n"
+"PO-Revision-Date: 2012-10-02 11:38-0800\n"
+"Last-Translator: Austin Passy <austin@thefrosty.com>\n"
 "Language-Team: \n"
-"Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.7.3\n"
-"X-Poedit-KeywordsList: _;gettext;gettext_noop;__;_e;_x\n"
+"X-Poedit-KeywordsList: __;_e\n"
 "X-Poedit-Basepath: .\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPath-1: ..\n"
 
-#: ../custom-login.php:187
-msgid "Custom Login Settings"
-msgstr ""
-
-#: ../custom-login.php:188 ../includes/class-cl-settings-api.php:610
-#: ../includes/class-cl-settings-api.php:763
+#. #-#-#-#-#  plugin.pot (Custom Login 0.8)  #-#-#-#-#
+#. Plugin Name of the plugin/theme
+#: library/admin/admin.php:70
 msgid "Custom Login"
 msgstr ""
 
-#: ../custom-login.php:299
-msgid "Dismiss"
+#: library/admin/admin.php:215
+msgid "Avtivation &mdash; <em>to infinity and beyond</em>"
 msgstr ""
 
-#: ../includes/admin/import-export.php:64
-msgid "Coming in version 3.1"
+#: library/admin/admin.php:217
+msgid "Announcements"
 msgstr ""
 
-#: ../includes/admin/import-export.php:68
-#, php-format
-msgid "<li><a href=\"%s\">Import</a></li>"
-msgstr ""
-
-#: ../includes/admin/import-export.php:69
-msgid "<li><textarea></textarea></li>"
-msgstr ""
-
-#: ../includes/admin/import-export.php:74
-msgid "Settings Import/Export"
-msgstr ""
-
-#: ../includes/admin/tracking.php:271
-#, php-format
-msgid ""
-"Allow Custom Login to anonymously track how this plugin is used and help us "
-"make the plugin better?<br>Opt-in and receive a 20% discount code for any "
-"plugin on our <a href=\"https://frosty.media/plugins\" target=\"_blank"
-"\">site</a>. No sensitive data is tracked."
-msgstr ""
-
-#: ../includes/admin/tracking.php:273
-msgid "Allow"
-msgstr ""
-
-#: ../includes/admin/tracking.php:274
-msgid "Do not allow"
-msgstr ""
-
-#: ../includes/class-cl-cron.php:44
-msgid "Once Weekly"
-msgstr ""
-
-#: ../includes/class-cl-extensions.php:35
-#, php-format
-msgid ""
-"Install Custom Login extensions on <a href=\"%s\">this page</a> with a valid "
-"license key. <small>Purchase your license key by clicking the appropriate "
-"link below</small>."
-msgstr ""
-
-#: ../includes/class-cl-extensions.php:37
-msgid "Extensions Installer"
-msgstr ""
-
-#: ../includes/class-cl-extensions.php:43
-msgid "Custom Login Extensions"
-msgstr ""
-
-#: ../includes/class-cl-extensions.php:44
-msgid "Custom Login Extentions"
-msgstr ""
-
-#: ../includes/class-cl-extensions.php:207
-msgid "Available Custom Login Extensions"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:311
-#, php-format
-msgid "<label for=\"%1$s[%2$s]\">Opacity</label>"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:613
-#, php-format
-msgid "A %s plugin"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:629
-msgid "Save Changes"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:750
-msgid "Rate"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:753
-msgid "Author"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:754
-msgid "Twitter"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:757
-#, php-format
-msgid ""
-"<small>If you have suggestions for a new add-on, feel free to open a support "
-"request on <a href=\"%s\">GitHub</a>. Want regular updates? Follow me on <a "
-"href=\"%s\">Twitter</a> or visit my <a href=\"%s\">blog</a>.</small>"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:782
-msgid "Error fetching feed"
-msgstr ""
-
-#: ../includes/class-cl-settings-api.php:794
-#, php-format
-msgid "Custom Login Extensions %s"
-msgstr ""
-
-#: ../includes/class-cl-settings-upgrades.php:108
-#: ../includes/class-cl-settings-upgrades.php:109
-msgid "Custom Login Upgrades"
-msgstr ""
-
-#: ../includes/class-cl-settings-upgrades.php:126
-msgid "Custom Login - Upgrades"
-msgstr ""
-
-#: ../includes/class-cl-settings-upgrades.php:129
-msgid ""
-"The upgrade process has started, please be patient. This could take several "
-"minutes. You will be automatically redirected when the upgrade is finished."
-msgstr ""
-
-#: ../includes/default-settings.php:9
-msgid "Design Settings"
-msgstr ""
-
-#: ../includes/default-settings.php:14
+#: library/admin/admin.php:219
 msgid "General Settings"
 msgstr ""
 
-#: ../includes/default-settings.php:27
-msgid "<abbr title=\"Hyper Text Markup Language\">HTML</abbr>"
+#: library/admin/admin.php:221
+msgid "Advanced Settings"
 msgstr ""
 
-#: ../includes/default-settings.php:35 ../includes/default-settings.php:201
-msgid "Background color"
+#: library/admin/admin.php:223
+msgid "About Custom Login"
 msgstr ""
 
-#: ../includes/default-settings.php:42
-msgid "Background image"
+#: library/admin/admin.php:225
+msgid "Support Custom Login"
 msgstr ""
 
-#: ../includes/default-settings.php:51 ../includes/default-settings.php:135
-#: ../includes/default-settings.php:217
-msgid "Background position"
+#: library/admin/admin.php:227
+msgid "Preview your work, <em>Master</em>"
 msgstr ""
 
-#: ../includes/default-settings.php:52 ../includes/default-settings.php:136
-#: ../includes/default-settings.php:218
-msgid "html background position"
+#: library/admin/admin.php:229
+msgid "TheFrosty Network"
 msgstr ""
 
-#: ../includes/default-settings.php:68 ../includes/default-settings.php:152
-#: ../includes/default-settings.php:234
-msgid "Background repeat"
+#: library/admin/admin.php:242
+msgid "Activate:"
 msgstr ""
 
-#: ../includes/default-settings.php:80 ../includes/default-settings.php:164
-#: ../includes/default-settings.php:246
-msgid "Background size"
+#: library/admin/admin.php:253
+msgid "Gravatar:"
 msgstr ""
 
-#: ../includes/default-settings.php:94
-msgid "Logo"
+#: library/admin/admin.php:286
+msgid "Plugin:"
 msgstr ""
 
-#: ../includes/default-settings.php:102
-msgid "Hide the WP logo"
+#: library/admin/admin.php:290
+msgid "Author:"
 msgstr ""
 
-#: ../includes/default-settings.php:103
-msgid ""
-"By default Custom Login removes the WP login from the login screen. This "
-"setting hides the h1 element."
+#: library/admin/admin.php:294
+msgid "Description:"
 msgstr ""
 
-#: ../includes/default-settings.php:108
-msgid "Image"
+#: library/admin/admin.php:309
+msgid "Donate:"
 msgstr ""
 
-#: ../includes/default-settings.php:109
-msgid ""
-"The default form width is 320px, so an image <strong>should</strong> be the "
-"same. You can always modify the form width (below)."
+#: library/admin/admin.php:310
+msgid "<a href=\"https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=X4JPT57AWMTYW\">PayPal</a>."
 msgstr ""
 
-#: ../includes/default-settings.php:117
-msgid "Image width"
+#: library/admin/admin.php:313
+msgid "Rate:"
 msgstr ""
 
-#: ../includes/default-settings.php:118 ../includes/default-settings.php:127
-msgid "Enter your desired image height (All not integers will be removed)."
+#: library/admin/admin.php:314
+msgid "<a href=\"http://wordpress.org/extend/plugins/custom-login/\">This plugin on WordPress.org</a>."
 msgstr ""
 
-#: ../includes/default-settings.php:126
-msgid "Image height"
+#: library/admin/admin.php:317
+msgid "Share:"
 msgstr ""
 
-#: ../includes/default-settings.php:178
-msgid "Login Form"
+#: library/admin/admin.php:318
+msgid "Your design on <a href=\"http://www.flickr.com/groups/custom-login/\"><span style=\"color:#0066DC;font-weight:bold;\">Flick</span><span style=\"color:#ff0084;font-weight:bold;\">r</span></a>."
 msgstr ""
 
-#: ../includes/default-settings.php:186
-msgid "Force max-width"
+#: library/admin/admin.php:321
+msgid "Support:"
 msgstr ""
 
-#: ../includes/default-settings.php:187
-msgid ""
-"If checked and the login form width (set below) is not empty, a CSS rule of "
-"<code>width</code> will be applied on the logo wrapper element <code>.login "
-"h1</code>. This settings applies to the Logo image (when background size is "
-"used)."
+#: library/admin/admin.php:322
+msgid "<a href=\"http://wordpress.org/tags/custom-login\">WordPress support forums</a>."
 msgstr ""
 
-#: ../includes/default-settings.php:192
-msgid "Width"
+#: library/admin/admin.php:347
+msgid "Custom CSS:"
 msgstr ""
 
-#: ../includes/default-settings.php:193
-msgid "Set a different width in pixel value."
+#: library/admin/admin.php:362
+msgid "Custom HTML:"
 msgstr ""
 
-#: ../includes/default-settings.php:208
-msgid "Background URL"
+#: library/admin/admin.php:602
+msgid "Don&prime;t you feel good. You just saved me."
 msgstr ""
 
-#: ../includes/default-settings.php:209
-msgid "Add a background image to the login form."
+#: library/admin/admin.php:620
+msgid "Custom Login Settings"
 msgstr ""
 
-#: ../includes/default-settings.php:258
-msgid "Border radius"
+#: library/admin/admin.php:639
+msgid "Update Settings"
 msgstr ""
 
-#: ../includes/default-settings.php:267
-msgid "Border size"
+#: library/admin/admin.php:704
+msgid "Settings"
 msgstr ""
 
-#: ../includes/default-settings.php:276
-msgid "Border color"
-msgstr ""
-
-#: ../includes/default-settings.php:283
-msgid "Box shadow"
-msgstr ""
-
-#: ../includes/default-settings.php:284
+#: library/admin/admin.php:723
 #, php-format
-msgid ""
-"Use <a href=\"%s\" target=\"_blank\">box shadow</a> syntax w/ out color. "
-"<code>inset h-shadow v-shadow blur spread</code>"
+msgid "Custom Login plugin is not configured yet. It will use the defualt theme unless you configure the %1$s."
 msgstr ""
 
-#: ../includes/default-settings.php:291
-msgid "Box shadow color"
+#: library/admin/dashboard.php:9
+msgid "The Frosty Network <em>feeds</em>"
 msgstr ""
 
-#: ../includes/default-settings.php:300
-msgid "Miscellaneous"
+#. Plugin URI of the plugin/theme
+msgid "http://austinpassy.com/wordpress-plugins/custom-login"
 msgstr ""
 
-#: ../includes/default-settings.php:308
-msgid "Label color"
+#. Description of the plugin/theme
+msgid "A simple way to customize your WordPress login screen! Use the built in, easy to use <a href=\"./options-general.php?page=custom-login\">settings</a> page to do the work for you. So simple a caveboy can do it! Now featuring a HTML &amp; CSS box for advanced users. Share you designs on <a href=\"http://flickr.com/groups/custom-login/\">Flickr</a>!"
 msgstr ""
 
-#: ../includes/default-settings.php:317
-msgid "Below Form anchor"
+#. Author of the plugin/theme
+msgid "Austin Passy"
 msgstr ""
 
-#: ../includes/default-settings.php:325
-msgid "Nav color"
+#. Author URI of the plugin/theme
+msgid "http://frostywebdesigns.com"
 msgstr ""
 
-#: ../includes/default-settings.php:332
-msgid "Nav text-shadow color"
-msgstr ""
-
-#: ../includes/default-settings.php:339
-msgid "Nav color hover"
-msgstr ""
-
-#: ../includes/default-settings.php:346
-msgid "Nav text-shadow hover"
-msgstr ""
-
-#: ../includes/default-settings.php:355
-msgid "Custom CSS"
-msgstr ""
-
-#: ../includes/default-settings.php:364
-msgid "Allowed variables:"
-msgstr ""
-
-#: ../includes/default-settings.php:375
-msgid "Custom HTML"
-msgstr ""
-
-#: ../includes/default-settings.php:392
-msgid "Custom jQuery"
-msgstr ""
-
-#: ../includes/default-settings.php:414
-msgid "Activate"
-msgstr ""
-
-#: ../includes/default-settings.php:415
-msgid "Allow Custom Login to hook into WordPress."
-msgstr ""
-
-#: ../includes/default-settings.php:420
-msgid "Capability"
-msgstr ""
-
-#: ../includes/default-settings.php:421
-#, php-format
-msgid ""
-"Set the minimum user capability to manage these settings. The default "
-"capability is <code>%s</code>"
-msgstr ""
-
-#: ../includes/default-settings.php:431
-msgid "Tracking Settings"
-msgstr ""
-
-#: ../includes/default-settings.php:439
-msgid "Allow usage tracking?"
-msgstr ""
-
-#: ../includes/default-settings.php:440
-#, php-format
-msgid ""
-"Allow Frosty Media to anonymously track how this plugin is used and help us "
-"make the plugin better. Opt-in and receive a 20% discount code for any "
-"purchase from the Frosty Media store. Your discount code will be emailed to "
-"you."
-msgstr ""
-
-#: ../includes/default-settings.php:447
-msgid "Notices"
-msgstr ""
-
-#: ../includes/default-settings.php:455
-msgid "Allow admin notices?"
-msgstr ""
-
-#: ../includes/default-settings.php:456
-msgid ""
-"Allow admin notices everywhere in WordPress. Leave unchecked to disable "
-"global notices."
-msgstr ""
-
-#: ../includes/default-settings.php:463
-msgid "Login functions"
-msgstr ""
-
-#: ../includes/default-settings.php:471
-msgid "Login shake"
-msgstr ""
-
-#: ../includes/default-settings.php:472
-msgid "Disable the login form animated \"shake\" on error."
-msgstr ""
-
-#: ../includes/default-settings.php:477
-msgid "Remove login CSS"
-msgstr ""
-
-#: ../includes/default-settings.php:478
-msgid ""
-"Remove WordPress' login CSS. Warning: You'll have to add aditional syles not "
-"set by this plugin."
-msgstr ""
-
-#: ../includes/default-settings.php:483
-msgid "Login expiration days"
-msgstr ""
-
-#: ../includes/default-settings.php:484
-msgid ""
-"The default WordPress behavior for logging a user out is to make a login "
-"session cookie that expires in 48 hours or when the browser is closed. If "
-"the \"Remember Me\" box is checked, WordPress will give you 14 days before "
-"forcing you to authenticate again. Never set below \"0\"."
-msgstr ""
-
-#: ../includes/default-settings.php:492
-msgid "Remove lost password text"
-msgstr ""
-
-#: ../includes/default-settings.php:493
-msgid ""
-"Remove the \"Lost Password?\" text. This does <strong>not<strong> disable "
-"the lost password function."
-msgstr ""
-
-#: ../includes/default-settings.php:498
-msgid "Disable lost password"
-msgstr ""
-
-#: ../includes/default-settings.php:499
-msgid "Disable the lost password reset function."
-msgstr ""

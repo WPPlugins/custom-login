@@ -1,377 +1,272 @@
 <?php
 /**
- * Plugin Name: Custom Login
- * Plugin URI: https://frosty.media/plugins/custom-login
- * Description: A simple way to customize your WordPress <code>wp-login.php</code> screen! A <a href="https://frosty.media/">Frosty Media</a> plugin.
- * Version: 3.2.5
+ * Plugin Name: Custom Login lite
+ * Plugin URI: http://austinpassy.com/wordpress-plugins/custom-login
+ * Description: A simple way to customize your WordPress login screen! Use the built in, easy to use <a href="./options-general.php?page=custom-login">settings</a> page to do the work for you. So simple a neanderthal can do it! Now featuring a HTML &amp; CSS box for advanced users. Share you designs on <a href="http://flickr.com/groups/custom-login/">Flickr</a> or upgrade to the <a href="http://thefrosty.com/custom-login-pro/">PRO</a> version!
+ * Version: 1.1.4
  * Author: Austin Passy
- * Author URI: http://austin.passy.co
- * Text Domain: custom-login
- * GitHub Plugin URI: https://github.com/thefrosty/custom-login
- * GitHub Branch: master
+ * Author URI: http://austinpassy.com
  *
- * @copyright 2012 - 2016
+ * @copyright 2009 - 2013
  * @author Austin Passy
- * @link http://austin.passy.co/
+ * @link http://frostywebdesigns.com/
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  *
- * @class Custom_Login
+ * @package CustomLogin
  */
 
-if ( ! class_exists( 'Custom_Login' ) ) :
-
-    /**
-     * Main Custom_Login Class
-     *
-     * @since 2.0
-     */
-    final class Custom_Login {
-
-        /** Singleton *************************************************************/
-        private static $instance;
-
-        /**
-         * Plugin vars
-         *
-         * @return string
-         */
-        var $version = '3.2.5',
-            $menu_page,
-            $prefix;
-
-        /**
-         * Private settings
-         */
-        public $settings_api;
-
-        /**
-         * Main Instance
-         *
-         * @staticvar    array    $instance
-         * @return        Custom_Login The one true instance
-         */
-        public static function instance() {
-            if ( ! isset( self::$instance ) && ! ( self::$instance instanceof Custom_Login ) ) {
-                self::$instance = new Custom_Login;
-                self::$instance->setup_constants();
-
-                add_action( 'plugins_loaded', array( self::$instance, 'plugin_textdomain' ) );
-
-                self::$instance->includes();
-                self::$instance->actions();
-            }
-
-            return self::$instance;
-        }
-
-        /**
-         * Setup plugin constants
-         *
-         * @access    private
-         * @since    3.0
-         * @return    void
-         */
-        private function setup_constants() {
-
-            // API URL
-            if ( ! defined( 'CUSTOM_LOGIN_API_URL' ) ) {
-                define( 'CUSTOM_LOGIN_API_URL', 'https://frosty.media/' );
-            }
-
-            // Plugin version
-            if ( ! defined( 'CUSTOM_LOGIN_VERSION' ) ) {
-                define( 'CUSTOM_LOGIN_VERSION', $this->version );
-            }
-
-            // Plugin Root File
-            if ( ! defined( 'CUSTOM_LOGIN_FILE' ) ) {
-                define( 'CUSTOM_LOGIN_FILE', __FILE__ );
-            }
-
-            // Plugin Folder Path
-            if ( ! defined( 'CUSTOM_LOGIN_DIR' ) ) {
-                define( 'CUSTOM_LOGIN_DIR', plugin_dir_path( CUSTOM_LOGIN_FILE ) );
-            }
-
-            // Plugin Folder URL
-            if ( ! defined( 'CUSTOM_LOGIN_URL' ) ) {
-                define( 'CUSTOM_LOGIN_URL', plugin_dir_url( CUSTOM_LOGIN_FILE ) );
-            }
-
-            // Plugin Root Basename
-            if ( ! defined( 'CUSTOM_LOGIN_BASENAME' ) ) {
-                define( 'CUSTOM_LOGIN_BASENAME', plugin_basename( CUSTOM_LOGIN_FILE ) );
-            }
-
-            // Plugin Dirname
-            if ( ! defined( 'CUSTOM_LOGIN_DIRNAME' ) ) {
-                define( 'CUSTOM_LOGIN_DIRNAME', dirname( CUSTOM_LOGIN_BASENAME ) );
-            }
-
-            // Plugin Settings Name
-            if ( ! defined( 'CUSTOM_LOGIN_OPTION' ) ) {
-                define( 'CUSTOM_LOGIN_OPTION', str_replace( '-', '_', CUSTOM_LOGIN_DIRNAME ) );
-            }
-        }
-
-        /**
-         * Load the plugin translations
-         *
-         */
-        public function plugin_textdomain() {
-            load_plugin_textdomain( CUSTOM_LOGIN_DIRNAME, false, CUSTOM_LOGIN_DIRNAME . '/languages/' );
-        }
-
-        /**
-         * Includes required functions
-         *
-         */
-        private function includes() {
-
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-common.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-cron.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-extensions.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-templates.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-scripts-styles.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-settings-api.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-settings-upgrades.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/class-cl-wp-login.php' );
-            require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/functions.php' );
-
-            if ( is_admin() ) {
-                require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/admin/dashboard.php' );
-                require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/admin/plugins.php' );
-                require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/admin/import-export.php' );
-                require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/admin/tracking.php' );
-            }
-        }
-
-        /**
-         * To infinity and beyond
-         */
-        private function actions() {
-
-            $this->prefix = CUSTOM_LOGIN_OPTION;
-
-            register_activation_hook( CUSTOM_LOGIN_FILE, array( $this, 'activate' ) );
-
-            add_action( 'login_head', array( $this, 'cl_version_in_header' ), 1 );
-            add_action( 'wp_head', array( $this, 'cl_version_in_header' ) );
-            add_action( 'admin_menu', array( $this, 'admin_menu' ), 9 );
-            add_action( 'admin_init', array( $this, 'load_settings' ), 8 );
-            add_action( $this->prefix . '_after_sanitize_options', array( $this, 'delete_transients' ), 8 );
-
-            add_action( 'admin_notices', array( $this, 'show_notifications' ) );
-            add_action( 'admin_init', array( $this, 'notification_ignore' ) );
-
-            do_action( $this->prefix . '_actions' );
-        }
-
-        /**
-         * Runs on plugin install.
-         *
-         * @since        3.1
-         * @return        void
-         */
-        function activate() {
-        }
-
-        /**
-         * Adds CL Version to the <head> tag
-         *
-         * @since    3.0.0
-         * @return    void
-         */
-        function cl_version_in_header() {
-            echo '<meta name="generator" content="Custom Login v' . CUSTOM_LOGIN_VERSION . '" />' . "\n";
-        }
-
-        /**
-         * Register the plugin page
-         */
-        public function admin_menu() {
-
-            $capability = CL_Common::get_option( 'capability', 'general', 'manage_options' );
-
-            $this->menu_page = add_options_page(
-                __( 'Custom Login Settings', CUSTOM_LOGIN_DIRNAME ),
-                __( 'Custom Login', CUSTOM_LOGIN_DIRNAME ),
-                $capability,
-                CUSTOM_LOGIN_DIRNAME,
-                array( $this, 'settings_page' )
-            );
-        }
-
-        /**
-         * Display the plugin settings options page
-         */
-        public function settings_page() { ?>
-
-            <div class="wrap">
-            <?php $this->settings_api->settings_html(); ?>
-            </div><?php
-        }
-
-        /**
-         * Display the plugin settings options page
-         */
-        public function load_settings() {
-
-            include( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/default-settings.php' );
-            $this->settings_api = new CL_Settings_API(
-                $sections,
-                $fields,
-                array(
-                    'option_name'  => CUSTOM_LOGIN_OPTION,
-                    'option_group' => CUSTOM_LOGIN_OPTION . '_group',
-                    'domain'       => CUSTOM_LOGIN_DIRNAME,
-                    'prefix'       => $this->prefix,
-                    'version'      => $this->version,
-                    'menu_page'    => $this->menu_page,
-                    'nonce'        => CUSTOM_LOGIN_OPTION . '_nonce_' . CUSTOM_LOGIN_BASENAME,
-                    'file'         => CUSTOM_LOGIN_FILE,
-                )
-            );
-            $this->settings_api->admin_init();
-        }
-
-        /**
-         * Hook into the 'sanitize_options' hook in the Settings API
-         * and remove the transient settings for the style and script.
-         *
-         * @since    3.0.0
-         */
-        public function delete_transients() {
-            delete_transient( CL_Common::get_transient_key( 'style' ) );
-            delete_transient( CL_Common::get_transient_key( 'script' ) );
-        }
-
-        /**
-         * Show global notifications if they are allowed.
-         *
-         */
-        function show_notifications() {
-
-            $is_cl_screen  = CL_Common::is_settings_page();
-            $transient_key = CL_Common::get_transient_key( 'announcement' );
-            $ignore_key    = CUSTOM_LOGIN_OPTION . '_ignore_announcement';
-            $old_message   = get_option( CUSTOM_LOGIN_OPTION . '_announcement_message' );
-            $user_meta     = get_user_meta( get_current_user_id(), $ignore_key, true );
-            $capability    = CL_Common::get_option( 'capability', 'general', 'manage_options' );
-
-            /**
-             * delete_user_meta( get_current_user_id(), $ignore_key, 1 );
-             * delete_transient( $transient_key );
-             * update_option( CUSTOM_LOGIN_OPTION . '_announcement_message', '' ); //*/
-
-            // Current user can't manage options
-            if ( ! current_user_can( $capability ) ) {
-                return;
-            }
-
-            if ( ! $is_cl_screen ) {
-
-                // Let's not show this at all if not on out menu page. @since 3.1
-                return;
-
-                // Global notifications
-                if ( 'off' === CL_Common::get_option( 'admin_notices', 'general', 'off' ) ) {
-                    return;
-                }
-
-                // Make sure 'Frosty_Media_Notifications' isn't activated
-                if ( class_exists( 'Frosty_Media_Notifications' ) ) {
-                    return;
-                }
-            }
-
-            // https://raw.github.com/thefrosty/custom-login/master/extensions.json
-            $message_url = esc_url( add_query_arg( array( 'edd_action' => 'cl_announcements' ), trailingslashit( CUSTOM_LOGIN_API_URL ) . 'cl-checkin-api/' ) );
-
-            $announcement = CL_Common::wp_remote_get(
-                $message_url,
-                $transient_key,
-                DAY_IN_SECONDS,
-                'CustomLogin' // We need our custom $user_agent
-            );
-
-            // Bail if errors
-            if ( is_wp_error( $announcement ) ) {
-                return;
-            }
-
-            // Bail if false or empty
-            if ( ! $announcement || empty( $announcement ) ) {
-                return;
-            }
-
-            if ( trim( $old_message ) !== trim( $announcement->message ) && ! empty( $old_message ) ) {
-                delete_user_meta( get_current_user_id(), $ignore_key );
-                delete_transient( $transient_key );
-                update_option( CUSTOM_LOGIN_OPTION . '_announcement_message', $announcement->message );
-            }
-
-            $html = '<div class="updated"><p>';
-            $html .= ! $is_cl_screen ? // If we're on our settings page let not show the dismiss notice link.
-                sprintf( '%2$s <span class="alignright">| <a href="%3$s">%1$s</a></span>',
-                    __( 'Dismiss', CUSTOM_LOGIN_DIRNAME ),
-                    $announcement->message,
-                    esc_url( add_query_arg( $ignore_key, wp_create_nonce( $ignore_key ), admin_url( 'options-general.php?page=custom-login' ) ) ),
-                    esc_url( admin_url( 'options-general.php?page=custom-login#custom_login_general' ) )
-                ) :
-                sprintf( '%s', $announcement->message );
-            $html .= '</p></div>';
-
-            if ( ( ! $user_meta && 1 !== $user_meta ) || $is_cl_screen ) {
-                echo $html;
-            }
-        }
-
-        /**
-         * Remove the admin notification.
-         *
-         * @return void
-         */
-        function notification_ignore() {
-
-            $ignore_key = CUSTOM_LOGIN_OPTION . '_ignore_announcement';
-
-            // Bail if not set
-            if ( ! isset( $_GET[ $ignore_key ] ) ) {
-                return;
-            }
-
-            // Check nonce
-            check_admin_referer( $ignore_key, $ignore_key );
-
-            // If user clicks to ignore the notice, add that to their user meta
-            add_user_meta( get_current_user_id(), $ignore_key, 1, true );
-        }
-
-    }
-
-endif; // End if class_exists check
+/* Set up the plugin. */
+add_action( 'plugins_loaded', 'custom_login_setup' );
 
 /**
- * The main function responsible for returning the one true
- * Instance to functions everywhere.
+ * Sets up the Custom Login plugin and loads files at the appropriate time.
  *
- * Use this function like you would a global variable, except without needing
- * to declare the global.
- *
- * Example: <?php $custom_login = CUSTOMLOGIN(); ?>
- *
- * @return Custom_Login
+ * @since 0.8
  */
-if ( ! function_exists( 'CUSTOMLOGIN' ) ) {
-    function CUSTOMLOGIN() {
-        return Custom_Login::instance();
-    }
+function custom_login_setup() {
+	/* Load translations. */
+	load_plugin_textdomain( 'custom-login', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+
+	/* Set constant path to the Custom Login plugin directory. */
+	define( 'CUSTOM_LOGIN', 'custom-login' );
+	define( 'CUSTOM_LOGIN_SETTINGS', 'custom_login_settings' );
+	define( 'CUSTOM_LOGIN_DIR', plugin_dir_path( __FILE__ ) );
+	define( 'CUSTOM_LOGIN_ADMIN', CUSTOM_LOGIN_DIR . 'library/admin/' );
+	define( 'CUSTOM_LOGIN_FILE', __FILE__ );
+
+	/* Set constant path to the Custom Login plugin URL. */
+	define( 'CUSTOM_LOGIN_URL', plugin_dir_url( __FILE__ ) );
+	define( 'CUSTOM_LOGIN_CSS', CUSTOM_LOGIN_URL . 'library/css/' );
+	define( 'CUSTOM_LOGIN_JS', CUSTOM_LOGIN_URL . 'library/js/' );
+
+	if ( is_admin() ) {
+		require_once( CUSTOM_LOGIN_ADMIN . 'admin.php' );
+		
+		if ( custom_login_get_setting( 'hide_dashboard' ) != true )
+			require_once( CUSTOM_LOGIN_ADMIN . 'dashboard.php' );
+		
+		if ( custom_login_get_setting( 'disable_presstrends' ) != true )
+			require_once( CUSTOM_LOGIN_ADMIN . 'presstrends.php' );
+	}
+	
+	/* Add a settings page to the plugin menu */
+	add_filter( 'plugin_action_links', 'custom_login_plugin_actions', 10, 2 );
+	
+	/* Filter in your URL */
+	add_filter( 'login_headerurl', 'custom_login_url' );
+	/* Filter in your description */
+	add_filter( 'login_headertitle', 'custom_login_title' );
+	
+	/* Load the login head */
+	add_action( 'login_head', 'custom_login_head', 1 );
+	add_action( 'login_enqueue_scripts', 'custom_login_login_scripts' );
+	
+	add_action( 'login_footer', 'custom_login_custom_html' );
+	add_action( 'login_footer', 'custom_login_footer_js' );
+
+	do_action( 'custom_login_loaded' );
 }
 
-// Out of the frying pan, and into the fire.
-CUSTOMLOGIN();
+/**
+ * Replace the defualt link to your URL
+ *
+ * @since 0.8
+ */
+function custom_login_url() {
+	return get_bloginfo( 'siteurl' );
+}
+
+/**
+ * Replace the defualt title to your description
+ *
+ * @since 0.8
+ */
+function custom_login_title() {
+	return get_bloginfo( 'description' );
+}
+
+/**
+ * Function for quickly grabbing settings for the plugin without having to call get_option() 
+ * every time we need a setting.
+ *
+ * @since 	0.8
+ * @update	1.1
+ */
+function custom_login_get_setting( $option = '' ) {
+	global $custom_login;
+
+	if ( !$option )
+		return false;
+	
+	/* Hopefully a fix to the PHP 5.4 issue */
+	if ( !$custom_login ) {
+		$custom_login = new stdClass;
+	}
+
+	if ( !isset( $custom_login->settings ) )
+		$custom_login->settings = get_option( 'custom_login_settings' ); //Getting error in PHP 5.4 (http://wordpress.org/support/topic/custom-login-and-php-54?replies=2#post-3702829)
+	
+	if ( !is_array( $custom_login->settings ) || empty( $custom_login->settings[$option] ) )
+		return false;
+		
+	return $custom_login->settings[$option];
+}
+
+/**
+ * WordPress 3.x check
+ *
+ * @since 	0.8
+ */
+if ( !function_exists( 'is_version' ) ) {
+	function is_version( $version = '3.0' ) {
+		global $wp_version;
+		
+		if ( version_compare( $wp_version, $version, '<' ) ) {
+			return false;
+		}
+		return true;
+	}
+}
+
+/**
+ * Add stylesheet to the login head
+ *
+ * @since 	1.1.2
+ */
+function custom_login_head() {	
+}
+
+/**
+ * Add stylesheet to the login head
+ * For some reason wp_enqueue_script enqueue's but doesn't output 
+ * 	the scripts. So I have to *_print_scripts.
+ *
+ * @since 	1.1.2
+ */
+function custom_login_login_scripts() {
+	/* Generator */
+	echo '<meta name="generator" content="Custom Login lite" />' . "\n";
+	
+	/* Scripts */
+	wp_register_script( 'gravatar', CUSTOM_LOGIN_JS . 'gravatar.js', array( 'jquery' ), '1.2', false );
+	
+	if ( ( custom_login_get_setting( 'custom_jquery' ) != '' || custom_login_get_setting( 'gravatar' ) != false ) && get_option( 'users_can_register' ) ) {
+		wp_enqueue_script( array( 'jquery', 'gravatar' ) ); // Enqueue to the $wp_scripts engine (doesn't output).
+		wp_print_scripts( array( 'jquery', 'gravatar' ) ); // Output the registered scripts.
+	}
+	
+	/* Styles */
+	wp_register_style( 'custom-login-defualt', CUSTOM_LOGIN_CSS . 'custom-login.css', false, '0.8', 'screen' );
+	
+	if ( custom_login_get_setting( 'custom' ) != false ) {		
+		require_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'library/css/custom-login.css.php' );		
+	} else {		
+		wp_enqueue_style( 'custom-login-defualt' );
+		wp_print_styles( 'custom-login-defualt' );		
+	}
+}
+
+/**
+ * Add html to the footer
+ *
+ * @since 	0.4.6
+ * @updated	1.1.2
+ */
+function custom_login_footer_js() {
+	global $custom_login;
+	
+	if ( false != custom_login_get_setting( 'gravatar' ) ) { ?>
+    
+<script type='text/javascript'>
+//<![CDATA[
+jQuery(document).ready(
+function($) {		
+	<?php if ( get_option( 'users_can_register' ) ) { ?>
+	var email = $('#user_email').size();		
+	if ( email > 0 ) {
+		$('#user_email').parent().parent().css('position','relative');
+		$('#user_email').parent().append('<span id="working"></span>');
+		$('#user_email').parent().append('<img id="gravatar" style="display:none; position:relative; top:10px; width:37px" />');
+		$('#user_email').css('width','80.4%').getGravatar({
+			avatarSize: 48,
+			start: function(){
+				$('#working').fadeIn('fast');
+			},
+			stop: function(){
+				$('#working').fadeOut('slow');
+			},
+			url: '/includes/get-gravatar.php',
+			fallback: 'http://0.gravatar.com/avatar/ad516503a11cd5ca435acc9bb6523536'
+		});
+		
+		$('#working').hide();
+		$('img#gravatar').delay(2000).fadeTo(400,1);
+	}
+	<?php } ?>
+}
+);
+//]]>
+</script>
+	<?php }
+	
+		if ( '' != custom_login_get_setting( 'custom_jquery' ) ) { ?>
+    
+<script type='text/javascript'>
+//<![CDATA[
+jQuery(document).ready(
+function($) {
+	<?php $jquery = str_replace( '\n', '', custom_login_get_setting( 'custom_jquery' ) ); ?>
+	<?php $jquery = wp_specialchars_decode( stripslashes( $jquery ), 1, 0, 1 ); ?>
+	<?php $jquery = htmlspecialchars( $jquery, ENT_NOQUOTES ); ?>
+	<?php echo $jquery; ?>
+}
+);
+//]]>
+</script>
+	<?php }
+}
+
+/**
+ * Add html to the login footer
+ * @since 1.1.0
+ */
+function custom_login_custom_html() {	
+	if ( '' != custom_login_get_setting( 'custom_html' ) )
+		echo wp_specialchars_decode( stripslashes( custom_login_get_setting( 'custom_html' ) ), 1, 0, 1 );
+}
+
+
+/**
+ * Browser prefixes
+ *
+ * @since	1.1 (1/8/13)
+ */
+function custom_login_prefix_it( $input, $option ) {
+	$prefixs = array( '-webkit-', '-moz-', '-ms-', '-o-', '' );
+	
+	echo "\n\t";
+	
+	foreach ( $prefixs as $prefix ) {
+		echo trailingsemicolonit( $prefix . $input . ': ' . esc_attr( $option ) );
+	}
+}
+
+/**
+ * Add a semi colon
+ *
+ * Remove esc_attr since it's encoding single quotes in image urls with quotes.
+ * 
+ * @since	1.1 (1/8/13)
+ * @updated	1.1.1 (1/9/13)
+ */
+function trailingsemicolonit( $input ) {
+	$input = rtrim( $input, ';' );
+	
+	return $input . ";\n\t";
+}
+
+?>
