@@ -69,8 +69,8 @@ class CL_Settings_API {
 			
 		/* Core */
 		wp_enqueue_media();
-		wp_enqueue_script( 'wp-color-picker' );
-		wp_enqueue_style( 'wp-color-picker' );
+		wp_enqueue_script( array( 'wp-color-picker', 'plugin-install' ) );
+		wp_enqueue_style( array( 'wp-color-picker', 'thickbox', 'plugin-install' ) );
 		
 		/* jQuery Chosen */
 		wp_enqueue_script( 'chosen', plugins_url( 'js/chosen.jquery.min.js', $this->settings['file'] ), array( 'jquery' ), '1.3.0', true );
@@ -551,7 +551,7 @@ class CL_Settings_API {
      */ 
     function sanitize_options( $options ) {
 		
-		do_action( $this->settings['prefix'] . '_before_sanatize_options', $options );
+		do_action( $this->settings['prefix'] . '_before_sanitize_options', $options );
 		
 		foreach( $options as $option_slug => $option_value ) {
 			$sanitize_callback = $this->get_sanitize_callback( $option_slug );
@@ -569,7 +569,7 @@ class CL_Settings_API {
 			}
 		}
 		
-		do_action( $this->settings['prefix'] . '_after_sanatize_options', $options );
+		do_action( $this->settings['prefix'] . '_after_sanitize_options', $options );
 		
 		return $options;
     }
@@ -676,11 +676,12 @@ class CL_Settings_API {
 				<?php settings_fields( $form['id'] ); ?>
 				<?php do_settings_sections( $form['id'] ); ?>
 				<?php do_action( $this->settings['prefix'] . '_form_bottom_' . $form['id'], $form ); ?>
-				<?php if ( isset( $form['submit'] ) && $form['submit'] ) submit_button( ); ?>
+				<?php if ( isset( $form['submit'] ) && $form['submit'] ) submit_button(); ?>
 			</form>
 			</div><?php
 		#	var_dump( $form_id, get_option( $form_id ) );
 		}
+		do_action( $this->settings['prefix'] . '_after_settings_sections_form' );
     }
 
     /**

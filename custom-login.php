@@ -3,7 +3,7 @@
  * Plugin Name: Custom Login
  * Plugin URI: https://frosty.media/plugins/custom-login
  * Description: A simple way to customize your WordPress <code>wp-login.php</code> screen! A <a href="https://frosty.media/">Frosty Media</a> plugin.
- * Version: 3.0.8.1
+ * Version: 3.1
  * Author: Austin Passy
  * Author URI: https://austin.passy.co
  * Text Domain: custom-login
@@ -27,7 +27,7 @@ if ( !class_exists( 'Custom_Login' ) ) :
 /**
  * Main Custom_Login Class
  *
- * @since 1.0
+ * @since 2.0
  */
 final class Custom_Login {
 
@@ -38,7 +38,7 @@ final class Custom_Login {
 	 * Plugin vars
 	 * @return string
 	 */
-	var	$version = '3.0.8.1',
+	var	$version = '3.1',
 		$menu_page,
 		$prefix;
 	
@@ -158,7 +158,7 @@ final class Custom_Login {
 		add_action( 'wp_head',									array( $this, 'cl_version_in_header' ) );
 		add_action( 'admin_menu',									array( $this, 'admin_menu' ), 9 );
 		add_action( 'admin_init',									array( $this, 'load_settings' ), 8 );
-		add_action( $this->prefix . '_after_sanatize_options',	array( $this, 'delete_transients' ), 8 );
+		add_action( $this->prefix . '_after_sanitize_options',	array( $this, 'delete_transients' ), 8 );
 		
 		add_action( 'admin_notices',								array( $this, 'show_notifications' ) );
 		add_action( 'admin_init',									array( $this, 'notification_ignore' ) );
@@ -207,7 +207,7 @@ final class Custom_Login {
 	 */
 	public function load_settings() {
 		
-		include_once( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/default-settings.php' );
+		include( trailingslashit( CUSTOM_LOGIN_DIR ) . 'includes/default-settings.php' );
 		$this->settings_api = new CL_Settings_API(
 			$sections,
 			$fields,
@@ -226,7 +226,7 @@ final class Custom_Login {
 	}
 	
 	/**
-	 * Hook into the 'sanatize_options' hook in the Settings API
+	 * Hook into the 'sanitize_options' hook in the Settings API
 	 * and remove the transient settings for the style and script.
 	 *
 	 * @since	3.0.0
@@ -242,8 +242,7 @@ final class Custom_Login {
 	 */
     function show_notifications() {
 		
-		$screen 		= get_current_screen();
-		$is_cl_screen	= isset( $screen->id ) ? $screen->id === 'settings_page_' . CUSTOM_LOGIN_DIRNAME : false;
+		$is_cl_screen	= CL_Common::is_settings_page();
 		$transient_key	= CL_Common::get_transient_key( 'announcement' );
 		$ignore_key	= CUSTOM_LOGIN_OPTION . '_ignore_announcement';
 		$old_message	= get_option( CUSTOM_LOGIN_OPTION . '_announcement_message' );
@@ -256,9 +255,13 @@ final class Custom_Login {
 		update_option( CUSTOM_LOGIN_OPTION . '_announcement_message', '' ); //*/
 		
 		// Current user can't manage options
-		if ( !current_user_can( $capability ) ) return;
+		if ( !current_user_can( $capability ) )
+			return;
 		
 		if ( !$is_cl_screen ) {
+			
+			// Let's not show this at all if not on out menu page. @since 3.1
+			return;
 			
 			// Global notifications
 			if ( 'off' === CL_Common::get_option( 'admin_notices', 'general', 'on' ) )

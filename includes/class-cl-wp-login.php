@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     CustomLogin
- * @subpackage  Classes/CL_Common
+ * @subpackage  Classes/CL_WP_Login
  * @author      Austin Passy <http://austin.passy.co>
  * @copyright   Copyright (c) 2014-2015, Austin Passy
  * @license     http://opensource.org/licenses/gpl-2.0.php GNU Public License
@@ -52,8 +52,8 @@ class CL_WP_Login {
 	
 	private function filters() {
 		
-	#	add_filter( 'auth_cookie_expiration',			array( $this, 'auth_cookie_expiration' ), 99, 3 );
-		add_filter( 'allow_password_reset',				array( $this, 'allow_password_reset' ) );
+	#	add_filter( 'auth_cookie_expiration',			array( $this, 'auth_cookie_expiration' ), 99, 3 ); // @removed 3.1
+	#	add_filter( 'allow_password_reset',				array( $this, 'allow_password_reset' ) ); // @removed 3.1
 		add_filter( 'gettext',							array( $this, 'remove_lostpassword_text' ), 20, 2 );
 	}
 	
@@ -204,7 +204,9 @@ class CL_WP_Login {
 	 *
 	 * @added		3.0.5
 	 * @updated	3.0.8
+	 * @disabled	3.1.0
 	 * @ref			https://wordpress.org/plugins/configure-login-timeout/
+	 * @removed	3.1
 	 */
 	public function auth_cookie_expiration( $seconds, $user_id, $remember ) {
 		
@@ -232,7 +234,10 @@ class CL_WP_Login {
 	/**
 	 * Allow password reset.
 	 *
+	 * 'on' equals don't allow. :/
+	 *
 	 * @updated	3.0.5
+	 * @removed	3.1
 	 */
 	public function allow_password_reset( $user_id ) {
 		if ( 'on' === CL_Common::get_option( 'allow_password_reset', 'general', 'off' ) )

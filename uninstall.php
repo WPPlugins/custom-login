@@ -23,9 +23,9 @@ foreach ( $sections as $section ) {
 
 delete_option( CUSTOM_LOGIN_OPTION . '_announcement_message' );
 delete_option( CUSTOM_LOGIN_OPTION . '_version' );
-delete_option( 'cl_tracking_last_send' );
-delete_option( 'cl_tracking_notice' );
+delete_option( 'custom_login_tracking_last_send' );
+delete_option( 'custom_login_hide_tracking_notice' );
 
 /** Cleanup Cron Events */
-wp_clear_scheduled_hook( 'cl_daily_scheduled_events' );
-wp_clear_scheduled_hook( 'cl_weekly_scheduled_events' );
+wp_clear_scheduled_hook( 'custom_login_daily_scheduled_events' );
+wp_clear_scheduled_hook( 'custom_login_weekly_scheduled_events' );
