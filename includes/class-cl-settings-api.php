@@ -11,7 +11,7 @@ class CL_Settings_API {
 	/**
 	 * Version
 	 */
-	var $api_version = '2.0.2';
+	var $api_version = '2.0.3';
 	
 	/**
 	 * @var array
@@ -44,7 +44,7 @@ class CL_Settings_API {
 		add_action( 'load-' . $this->settings['menu_page'],					array( $this, 'init' ), 89 );
 		add_action( 'admin_enqueue_scripts',									array( $this, 'admin_enqueue_scripts' ) );
 		add_action( 'admin_footer',											array( $this, 'wp_localize_script' ), 99 );
-		add_action( 'wp_ajax_' . $this->settings['prefix'] . '_get_form',	array( $this, 'get_form' ), 99 );
+		add_action( 'wp_ajax_' . $this->settings['prefix'] . '_get_form',		array( $this, 'get_form' ), 99 );
     }
 	
 	/**
@@ -55,7 +55,8 @@ class CL_Settings_API {
 	public function init() {
 		
 		add_action( 'admin_notices',											array( $this, 'upgrade_notices' ) );
-		add_action( $this->settings['prefix'] . '_sticky_admin_notice',	array( $this, 'sticky_admin_notice_social_links' ), 10 );
+		add_action( $this->settings['prefix'] . '_sticky_admin_notice',		array( $this, 'sticky_admin_notice_social_links' ), 10 );
+		add_action( $this->settings['prefix'] . '_before_submit_button',		array( $this, 'is_active_toggle' ), 10 );
 		add_action( $this->settings['prefix'] . '_settings_sidebars',		array( $this, 'about_the_author' ), 19 );
 		add_action( $this->settings['prefix'] . '_settings_sidebars',		array( $this, 'sidebar_feed' ), 20 );
 	}
@@ -551,6 +552,9 @@ class CL_Settings_API {
      */ 
     function sanitize_options( $options ) {
 		
+		if ( is_null( $options ) )
+			return $options;
+		
 		do_action( $this->settings['prefix'] . '_before_sanitize_options', $options );
 		
 		foreach( $options as $option_slug => $option_value ) {
@@ -611,7 +615,7 @@ class CL_Settings_API {
 				<span><?php echo $this->settings['version']; ?></span>
 				<div>
 					<?php echo sprintf( __( 'A %s plugin', $this->settings['domain'] ), '<strong><a href="https://frosty.media/" target="_blank">Frosty Media</a></strong>' ); ?>
-					&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://twitter.com/FrostyMediaWP"><span class="dashicons dashicons-twitter"></span></a>
+					&nbsp;&nbsp;|&nbsp;&nbsp;<a href="https://twitter.com/Frosty_Media"><span class="dashicons dashicons-twitter"></span></a>
 				</div>
 			</div><!-- #cl-header -->
 		
@@ -672,11 +676,12 @@ class CL_Settings_API {
 			$form_id = $form['id']; ?>
 			<div id="<?php echo $form_id; ?>" class="group">
 			<form action="options.php" id="<?php echo $form_id; ?>form" method="post" >
-				<?php do_action( $this->settings['prefix'] . '_form_top_' . $form['id'], $form ); ?>
-				<?php settings_fields( $form['id'] ); ?>
-				<?php do_settings_sections( $form['id'] ); ?>
-				<?php do_action( $this->settings['prefix'] . '_form_bottom_' . $form['id'], $form ); ?>
-				<?php if ( isset( $form['submit'] ) && $form['submit'] ) submit_button(); ?>
+				<?php do_action( $this->settings['prefix'] . '_form_top_' . $form_id, $form ); ?>
+				<?php settings_fields( $form_id ); ?>
+				<?php do_settings_sections( $form_id ); ?>
+				<?php do_action( $this->settings['prefix'] . '_form_bottom_' . $form_id, $form ); ?>
+				<?php if ( isset( $form['submit'] ) && $form['submit'] )
+					submit_button( sprintf( __( 'Save %s', $this->settings['domain'] ), $form['title'] ) ); ?>
 			</form>
 			</div><?php
 		#	var_dump( $form_id, get_option( $form_id ) );
@@ -708,7 +713,7 @@ class CL_Settings_API {
 					<?php settings_fields( $form['id'] ); ?>
 					<?php do_settings_sections( $form['id'] ); ?>
 					<?php do_action( $this->settings['prefix'] . '_form_bottom_' . $form['id'], $form ); ?>
-					<?php submit_button( ); ?>
+					<?php submit_button( sprintf( __( 'Save %s Changes', $this->settings['domain'] ), $form_id ) ); ?>
 				</form><?php
 				$setting_form['error'] = 0;
 				$setting_form['html'] = ob_get_clean();
@@ -738,11 +743,29 @@ class CL_Settings_API {
 	}
 	
 	/**
+	 * Global 'active' checkbox notification.
+	 *
+	 * @ref	http://codepen.io/pklada/pen/jEGwMB
+	 */
+	function is_active_toggle() { ?>
+	<label class="tgl">
+		<span class="tgl_input"></span>
+		<span class="tgl_body">
+			<span class="tgl_switch"></span>
+			<span class="tgl_track">
+				<span class="tgl_bgd"></span>
+				<span class="tgl_bgd tgl_bgd-negative"></span>
+			</span>
+		</span>
+	</label><?php
+	}
+	
+	/**
 	 * Box with latest plugins from Extendd.com for sidebar
 	 */
 	function about_the_author( $args ) {
 		
-		$content  = sprintf( '%s: <a href="https://wordpress.org/support/view/plugin-reviews/custom-login" class="star-rating">
+		$content  = sprintf( '%s: <a href="https://wordpress.org/support/view/plugin-reviews/custom-login" class="star-rating" target="_blank">
 			<i class="dashicons dashicons-star-filled"></i>
 			<i class="dashicons dashicons-star-filled"></i>
 			<i class="dashicons dashicons-star-filled"></i>
@@ -751,11 +774,11 @@ class CL_Settings_API {
 			</a>', _x( 'Rate', 'rate; as in rate this plugin', $this->settings['domain'] ) );
 		
 		$content .= '<ul>';
-		$content .= sprintf( '<li>%s: <a href="https://austin.passy.co">Austin Passy</a></li>', _x( 'Author', 'the author of this plugin', $this->settings['domain'] ) );
-		$content .= sprintf( '<li>%s: <a href="https://twitter.com/TheFrosty">TheFrosty</a></li>', __( 'Twitter', $this->settings['domain'] ) );
+		$content .= sprintf( '<li>%s: <a href="https://austin.passy.co" target="_blank">Austin Passy</a></li>', _x( 'Author', 'the author of this plugin', $this->settings['domain'] ) );
+		$content .= sprintf( '<li>%s: <a href="https://twitter.com/TheFrosty" target="_blank">TheFrosty</a></li>', __( 'Twitter', $this->settings['domain'] ) );
 		$content .= '</ul>';
 		
-		$content .= sprintf( __( '<small>If you have suggestions for a new add-on, feel free to open a support request on <a href="%s">GitHub</a>. Want regular updates? Follow me on <a href="%s">Twitter</a> or visit my <a href="%s">blog</a>.</small>' ),
+		$content .= sprintf( __( '<small>If you have suggestions for a new add-on, feel free to open a support request on <a href="%s" target="_blank">GitHub</a>. Want regular updates? Follow me on <a href="%s" target="_blank">Twitter</a> or visit my <a href="%s" target="_blank">blog</a>.</small>' ),
 			'https://github.com/thefrosty/custom-login/issues',
 			'https://twitter.com/TheFrosty',
 			'https://austin.passy.co'
@@ -832,10 +855,10 @@ class CL_Settings_API {
 	public function sticky_admin_notice_social_links() {
 		
 		$content  = '<ul class="social">';
-		$content .= '<li><a href="https://www.facebook.com/FrostyMediaWP"><span class="dashicons dashicons-facebook"></span></a></li>';
-		$content .= '<li><a href="https://twitter.com/FrostyMediaWP"><span class="dashicons dashicons-twitter"></span></a></li>';
-		$content .= '<li><a href="https://plus.google.com/+FrostyMedia/"><span class="dashicons dashicons-googleplus"></span></a></li>';
-		$content .= '<li><a href="http://eepurl.com/bbj0bD"><span class="dashicons dashicons-email"></span></a></li>';
+		$content .= '<li><a href="https://www.facebook.com/FrostyMediaWP" target="_blank"><span class="dashicons dashicons-facebook"></span></a></li>';
+		$content .= '<li><a href="https://twitter.com/Frosty_Media" target="_blank"><span class="dashicons dashicons-twitter"></span></a></li>';
+		$content .= '<li><a href="https://plus.google.com/+FrostyMedia/" target="_blank"><span class="dashicons dashicons-googleplus"></span></a></li>';
+		$content .= '<li><a href="http://eepurl.com/bbj0bD" target="_blank"><span class="dashicons dashicons-email"></span></a></li>';
 		$content .= '</ul>';
 		
 		echo $content;

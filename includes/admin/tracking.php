@@ -1,7 +1,7 @@
 <?php
 /**
  * @package     CustomLogin
- * @subpackage  Classes/CL_Common
+ * @subpackage  Classes/CL_Tracking
  * @author      Austin Passy <http://austin.passy.co>
  * @copyright   Copyright (c) 2014-2015, Austin Passy
  * @license     http://opensource.org/licenses/gpl-2.0.php GNU Public License
@@ -38,15 +38,20 @@ class CL_Tracking {
 	public function __construct() {
 		
 		$this->option	= CUSTOM_LOGIN_OPTION . '_general';
-		$this->api 	= defined( 'WP_LOCAL_DEV' ) ? 'http://frosty.media.dev/cl-checkin-api/?edd_action=cl_checkin' : CUSTOM_LOGIN_API_URL . 'cl-checkin-api/?edd_action=cl_checkin';
+		$this->api 		= CUSTOM_LOGIN_API_URL . 'cl-checkin-api/?edd_action=cl_checkin';
+		
+		if ( defined( 'WP_LOCAL_DEV' ) && WP_LOCAL_DEV ) {
+			$this->api	= str_replace( CUSTOM_LOGIN_API_URL, 'http://frosty.media.dev/', $this->api );
+		}
+		
 		$this->schedule_send();
 		
 		register_activation_hook( CUSTOM_LOGIN_FILE,					array( $this, 'activate' ) );
 		
 		add_action( CUSTOM_LOGIN_OPTION . '_after_sanitize_options',	array( $this, 'check_for_settings_optin' ) );
 		add_action( 'admin_action_cl_opt_into_tracking',				array( $this, 'check_for_optin' ) );
-		add_action( 'admin_action_cl_opt_out_of_tracking',				array( $this, 'check_for_optout' ) );
-	#	add_action( 'admin_notices',										array( $this, 'admin_notice' ) );
+		add_action( 'admin_action_cl_opt_out_of_tracking',			array( $this, 'check_for_optout' ) );
+	#	add_action( 'admin_notices',								array( $this, 'admin_notice' ) );
 	}
 	
 	/**
@@ -85,19 +90,19 @@ class CL_Tracking {
 		$data = array();
 
 		$theme_data		= wp_get_theme();
-		$theme				= $theme_data->Name . ' ' . $theme_data->Version;
+		$theme			= $theme_data->Name . ' ' . $theme_data->Version;
 
 		$data['url']		= home_url();
 		$data['version']	= get_bloginfo( 'version' );
-		$data['theme']		= $theme;
-		$data['email']		= get_bloginfo( 'admin_email' );
+		$data['theme']	= $theme;
+		$data['email']	= get_bloginfo( 'admin_email' );
 
 		// Retrieve current plugin information
 		if ( ! function_exists( 'get_plugins' ) ) {
 			include ABSPATH . '/wp-admin/includes/plugin.php';
 		}
 
-		$plugins			= array_keys( get_plugins() );
+		$plugins		= array_keys( get_plugins() );
 		$active_plugins	= get_option( 'active_plugins', array() );
 
 		foreach ( $plugins as $key => $plugin ) {
@@ -107,13 +112,14 @@ class CL_Tracking {
 			}
 		}
 
-		$data['active_plugins']	= $active_plugins;
+		$data['active_plugins']		= $active_plugins;
 		$data['inactive_plugins']	= $plugins;
-		$data['post_count']		= wp_count_posts( 'post' )->publish;
+		$data['post_count']			= wp_count_posts( 'post' )->publish;
+		$data['cl_version']			= CUSTOM_LOGIN_VERSION;
 		
 		if ( is_array( $extra_data ) && !empty( $extra_data ) ) {
 			foreach( $extra_data as $key => $value ) {
-				$data[$key]		= $value;
+				$data[$key] = $value;
 			}
 		}
 
