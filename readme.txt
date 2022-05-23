@@ -2,8 +2,9 @@
 Contributors: austyfrosty, frostymedia
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=7431290
 Tags: admin, branding, customization, custom login, login, logo, error, login error, custom login pro
-Requires at least: 4.8
-Tested up to: 5.2
+Requires at least: 4.9
+Tested up to: 5.9.2
+Requires PHP: 5.6
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -100,7 +101,7 @@ I created this plugin to allow for custom login of any WordPress login screen. S
 = Where can I upload and share my cool login screen? =
 Check out the [Flickr group](http://flickr.com/groups/custom-login/)! Upload and add it to our pool!
 
-= I think i want to uninstall =
+= I think I want to uninstall =
 Just deactivate it. Sad panda is sad.
 
 == Screenshots ==
@@ -116,6 +117,36 @@ Custom Login showcase on the [Flickr group](http://flickr.com/groups/custom-logi
 4. Custom Login Extensions Installer (an active license key is required).
 
 == Changelog ==
+
+= Version 3.2.15 (2022/03/11) =
+
+* Fix settings API Settings: Uncaught Error: Call to undefined method stdClass::get_permalink() (#49)
+
+= Version 3.2.14 (2022/03/10) =
+
+* Fix settings widget feed for available extensions. Changes from RSS to REST.
+* Add auto deploy to WordPress.org GitHub action.
+
+= Version 3.2.13 (2022/01/06) =
+
+* Change custom CSS settings sanitizer in admin to allow for proper HTML CSS attributes like `>`.
+
+= Version 3.2.12 (2021/11/07) =
+
+* Change dashboard from RSS feed to REST API endpoint.
+* Fix condition for dashboard widget to use `is_blog_admin`.
+
+= Version 3.2.11 (2020/12/07) =
+
+* PHP 8 compatibility fixes.
+* Tested on WordPress 5.6
+
+= Version 3.2.10 (2020/08/14) =
+
+* Tested up to WordPress 5.5
+* Fix toggle on/off on settings page, incorrect check in AJAX for new installs.
+* Enable on activation hook fixed.
+* Remove ace.js theme call to non existing theme.
 
 = Version 3.2.9 (2019/05/07) =
 
@@ -179,7 +210,7 @@ Custom Login showcase on the [Flickr group](http://flickr.com/groups/custom-logi
 * Update: Allow Custom (CSS/HTML/JS) textareas to expand up to 30 lines.
 * Update: admin.css
 * Update: admin.js
-* Add: animate.css Licened under MIT.
+* Add: animate.css Licensed under MIT.
 * Add: Global 'active' toggle switch.
 
 = Version 3.1 (01/20/15) =
@@ -188,7 +219,7 @@ Custom Login showcase on the [Flickr group](http://flickr.com/groups/custom-logi
 * Update: All prefixed 'cl_'  to 'custom_login_'.
 * Update: Spelling error 'sanitize'.
 * Update: login.css uses core stylesheet to avoid possible conflicts with checkboxes and browser support.
-* Tweak: Speed imporovments.
+* Tweak: Speed improvements.
 * Add: CL_Common::is_settings_page().
 * Add: Dashboard widget (off be default).
 
@@ -261,6 +292,9 @@ _REQUIRES WordPress 3.9 or later_
 * New: Removed version [2.x changelog](http://plugins.svn.wordpress.org/custom-login/tags/2.4/readme.txt).
 
 == Upgrade Notice ==
+
+= 3.2.14 =
+Getting ready for version 4.0.0 which will bump minimum required WordPress version to 5.8 and PHP version to 7.4.
 
 = 3.2.7 =
 Fixes duplicate CSS output in login header. Testing up to WordPress 4.9.
