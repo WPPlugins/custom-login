@@ -396,6 +396,18 @@ class WP_Query extends Shared\Base implements DateQuery\WithArgs, MetaQuery\With
 	public string $s;
 
 	/**
+	 * Array of column names to be searched.
+	 *
+	 * Accepts 'post_title', 'post_excerpt', and 'post_content'.
+	 *
+	 * Default empty array.
+	 *
+	 * @var array<int, string>
+	 * @phpstan-var list<'post_title'|'post_excerpt'|'post_content'>
+	 */
+	public array $search_columns;
+
+	/**
 	 * Second of the minute.
 	 *
 	 * Default empty. Accepts numbers 0-59.
@@ -481,6 +493,13 @@ class WP_Query extends Shared\Base implements DateQuery\WithArgs, MetaQuery\With
 	 * Default true.
 	 */
 	public bool $update_post_term_cache;
+
+	/**
+	 * Whether to update the menu item cache.
+	 *
+	 * Default true.
+	 */
+	public bool $update_menu_item_cache;
 
 	/**
 	 * Whether to lazy-load term meta. Setting to false will disable cache priming for term meta, so that each get_term_meta() call will hit the database.

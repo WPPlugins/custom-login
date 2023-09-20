@@ -4,10 +4,9 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546
+class ComposerStaticInite6046516680ba915a1b232bb5ed32c96
 {
     public static $files = array (
-        '538ca81a9a966a6716601ecf48f4eaef' => __DIR__ . '/..' . '/opis/closure/functions.php',
         'daae40667e0e805c1e3b33fa1d1fb32b' => __DIR__ . '/../..' . '/functions.php',
     );
 
@@ -20,10 +19,6 @@ class ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546
         'P' => 
         array (
             'Psr\\Container\\' => 14,
-        ),
-        'O' => 
-        array (
-            'Opis\\Closure\\' => 13,
         ),
         'D' => 
         array (
@@ -47,10 +42,6 @@ class ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546
         'Psr\\Container\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
-        ),
-        'Opis\\Closure\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/opis/closure/src',
         ),
         'Dwnload\\WpSettingsApi\\' => 
         array (
@@ -158,16 +149,6 @@ class ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546
         'Dwnload\\WpSettingsApi\\Settings\\SectionManager' => __DIR__ . '/..' . '/dwnload/wp-settings-api/src/Settings/SectionManager.php',
         'Dwnload\\WpSettingsApi\\TemplateLoader' => __DIR__ . '/..' . '/dwnload/wp-settings-api/src/TemplateLoader.php',
         'Dwnload\\WpSettingsApi\\WpSettingsApi' => __DIR__ . '/..' . '/dwnload/wp-settings-api/src/WpSettingsApi.php',
-        'Opis\\Closure\\Analyzer' => __DIR__ . '/..' . '/opis/closure/src/Analyzer.php',
-        'Opis\\Closure\\ClosureContext' => __DIR__ . '/..' . '/opis/closure/src/ClosureContext.php',
-        'Opis\\Closure\\ClosureScope' => __DIR__ . '/..' . '/opis/closure/src/ClosureScope.php',
-        'Opis\\Closure\\ClosureStream' => __DIR__ . '/..' . '/opis/closure/src/ClosureStream.php',
-        'Opis\\Closure\\ISecurityProvider' => __DIR__ . '/..' . '/opis/closure/src/ISecurityProvider.php',
-        'Opis\\Closure\\ReflectionClosure' => __DIR__ . '/..' . '/opis/closure/src/ReflectionClosure.php',
-        'Opis\\Closure\\SecurityException' => __DIR__ . '/..' . '/opis/closure/src/SecurityException.php',
-        'Opis\\Closure\\SecurityProvider' => __DIR__ . '/..' . '/opis/closure/src/SecurityProvider.php',
-        'Opis\\Closure\\SelfReference' => __DIR__ . '/..' . '/opis/closure/src/SelfReference.php',
-        'Opis\\Closure\\SerializableClosure' => __DIR__ . '/..' . '/opis/closure/src/SerializableClosure.php',
         'Pimple\\Container' => __DIR__ . '/..' . '/pimple/pimple/src/Pimple/Container.php',
         'Pimple\\Exception\\ExpectedInvokableException' => __DIR__ . '/..' . '/pimple/pimple/src/Pimple/Exception/ExpectedInvokableException.php',
         'Pimple\\Exception\\FrozenServiceException' => __DIR__ . '/..' . '/pimple/pimple/src/Pimple/Exception/FrozenServiceException.php',
@@ -253,10 +234,10 @@ class ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546::$prefixesPsr0;
-            $loader->classMap = ComposerStaticInitb63fd228b0296cfcbd196f31b2b0c546::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInite6046516680ba915a1b232bb5ed32c96::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInite6046516680ba915a1b232bb5ed32c96::$prefixDirsPsr4;
+            $loader->prefixesPsr0 = ComposerStaticInite6046516680ba915a1b232bb5ed32c96::$prefixesPsr0;
+            $loader->classMap = ComposerStaticInite6046516680ba915a1b232bb5ed32c96::$classMap;
 
         }, null, ClassLoader::class);
     }

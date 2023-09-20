@@ -9,7 +9,6 @@ return array(
     'TheFrosty\\WpUtilities\\' => array($vendorDir . '/thefrosty/wp-utilities/src'),
     'TheFrosty\\CustomLogin\\' => array($baseDir . '/src'),
     'Psr\\Container\\' => array($vendorDir . '/psr/container/src'),
-    'Opis\\Closure\\' => array($vendorDir . '/opis/closure/src'),
     'Dwnload\\WpSettingsApi\\' => array($vendorDir . '/dwnload/wp-settings-api/src'),
     'Args\\' => array($vendorDir . '/johnbillion/args/src'),
 );
