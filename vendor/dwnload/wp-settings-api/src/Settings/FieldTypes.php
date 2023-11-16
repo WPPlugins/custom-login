@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace Dwnload\WpSettingsApi\Settings;
 
@@ -15,6 +17,7 @@ use function sprintf;
 /**
  * Class FieldTypes
  * @package Dwnload\WpSettingsApi\Settings
+ * phpcs:disable Generic.Files.LineLength.TooLong
  */
 class FieldTypes
 {
@@ -23,7 +26,10 @@ class FieldTypes
     public const DEFAULT_TYPE = 'text';
 
     public const FIELD_TYPE_TEXT = 'text';
+    public const FIELD_TYPE_TEXT_ARRAY = 'text_array';
     public const FIELD_TYPE_URL = 'url';
+    public const FIELD_TYPE_DATE = 'date';
+    public const FIELD_TYPE_DATETIME = 'datetime-local';
     public const FIELD_TYPE_EMAIL = 'email';
     public const FIELD_TYPE_COLOR = 'color';
     public const FIELD_TYPE_COLOR_ALPHA = 'coloralpha';
@@ -39,6 +45,7 @@ class FieldTypes
     public const FIELD_TYPE_FILE = 'file';
     public const FIELD_TYPE_IMAGE = 'image';
     public const FIELD_TYPE_PASSWORD = 'password';
+    public const FIELD_TYPE_REPEATER = 'repeater';
 
     /**
      * Rebuilds the SettingField object from the incoming `add_settings_field` $args Array.
@@ -48,7 +55,7 @@ class FieldTypes
     public function getSettingFieldObject(array $args): SettingField
     {
         if (
-            isset($args[SettingField::FIELD_OBJECT]) && // phpcs:ignore PSR12.ControlStructures.ControlStructureSpacing.FirstExpressionLine
+            isset($args[SettingField::FIELD_OBJECT]) &&
             $args[SettingField::FIELD_OBJECT] instanceof SettingField
         ) {
             return $args[SettingField::FIELD_OBJECT];
@@ -62,13 +69,62 @@ class FieldTypes
     /**
      * Renders an input text field.
      * @param array $args Array of Field object parameters
+     * @param array|null $_args The repeater group Array
      */
-    public function text(array $args): void
+    public function text(array $args, ?array $_args = null): void
     {
-        $output = $this->getInputField($args);
+        $output = $this->getInputField($args, $_args);
         $output .= $this->getFieldDescription($args);
 
         echo $output; // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
+    }
+
+    /**
+     * Renders an input text array field.
+     * @param array $args Array of Field object parameters
+     */
+    public function textArray(array $args): void
+    {
+        $field = $this->getSettingFieldObject($args);
+        $value = Options::getOption($field->getId(), $field->getSectionId(), $field->getDefault());
+        $getInputField = fn(mixed $value, int $key): string => sprintf(
+            '<div class="FieldType_%1$s"><input type="%1$s" class="%2$s-text %7$s" id="%3$s[%4$s]" name="%3$s[%4$s][]"
+value="%5$s"%6$s> <a href="javascript:;" class="button dodelete-%3$s[%4$s]" data-key="%8$s">Remove</a></div>',
+            $field->getType(),
+            $field->getSize(),
+            $field->getSectionId(),
+            $field->getId(),
+            esc_attr($value),
+            $this->getExtraFieldParams($args),
+            implode(
+                ' ',
+                array_map('\sanitize_html_class', $field->getAttributes()['class'] ?? [])
+            ),
+            $key
+        );
+
+        $output = '<ul>';
+        if (is_array($value)) {
+            foreach ($value as $key => $val) {
+                $output .= "<li data-repeatable='$key'>";
+                $output .= $getInputField($val, $key);
+                $output .= '</li>';
+            }
+        } else {
+            $output .= "<li data-repeatable='0'>";
+            $output .= $getInputField($value, 0);
+            $output .= '</li>';
+        }
+        $output .= '</ul>';
+
+        $output .= sprintf(
+            '<a href="javascript:;" class="button docopy-%1$s[%2$s]">Add</a>',
+            $field->getSectionId(),
+            $field->getId()
+        );
+        $output .= $this->getFieldDescription($args);
+
+        echo \str_replace($field->getType(), FieldTypes::FIELD_TYPE_TEXT, $output);
     }
 
     /**
@@ -105,6 +161,42 @@ class FieldTypes
     }
 
     /**
+     * Renders an input date field.
+     * @param array $args Array of Field object parameters
+     */
+    public function date(array $args): void
+    {
+        $field = $this->getSettingFieldObject($args);
+        $args[SettingField::TYPE] = FieldTypes::FIELD_TYPE_DATE;
+        $field->setAttributes(
+            array_merge(
+                $field->getAttributes(),
+                ['pattern' => '\d{4}-\d{2}-\d{2}']
+            )
+        );
+        $this->text($args);
+    }
+
+    /**
+     * Renders an input datetime-local field.
+     * @param array $args Array of Field object parameters
+     */
+    public function datetimeLocal(array $args): void
+    {
+        $field = $this->getSettingFieldObject($args);
+        $args[SettingField::TYPE] = FieldTypes::FIELD_TYPE_DATETIME;
+        $field->setAttributes(
+            array_merge(
+                $field->getAttributes(),
+                ['pattern' => '[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}']
+            )
+        );
+        \ob_start();
+        $this->text($args);
+        echo \str_replace($field->getType(), FieldTypes::FIELD_TYPE_DATETIME, \ob_get_clean());
+    }
+
+    /**
      * Renders an input email field.
      * @param array $args Array of Field object parameters
      */
@@ -115,16 +207,18 @@ class FieldTypes
     }
 
     /**
-     * Renders a ninput color field.
+     * Renders an input color field.
      * @param array $args Array of Field object parameters
      */
     public function color(array $args): void
     {
         $field = $this->getSettingFieldObject($args);
-        $field->setAttributes(array_merge(
-            $field->getAttributes(),
-            ['class' => ['color-picker']]
-        ));
+        $field->setAttributes(
+            array_merge(
+                $field->getAttributes(),
+                ['class' => ['color-picker']]
+            )
+        );
         $field->setType(FieldTypes::FIELD_TYPE_TEXT);
         $this->text($args);
     }
@@ -136,10 +230,12 @@ class FieldTypes
     public function coloralpha(array $args): void
     {
         $field = $this->getSettingFieldObject($args);
-        $field->setAttributes(array_merge(
-            $field->getAttributes(),
-            ['class' => ['color-picker'], 'data-alpha-enabled' => 'true']
-        ));
+        $field->setAttributes(
+            array_merge(
+                $field->getAttributes(),
+                ['class' => ['color-picker'], 'data-alpha-enabled' => 'true']
+            )
+        );
         $field->setType(FieldTypes::FIELD_TYPE_TEXT);
         $this->text($args);
     }
@@ -166,8 +262,8 @@ class FieldTypes
             '</div>',
             sprintf(
                 '<button class="button secondary wpMediaUploader" type="button" value="%s">%s</button></div>',
-                \esc_attr__('Browse media', 'custom-login'),
-                \esc_html__('Browse media', 'custom-login')
+                \esc_attr__('Browse media', 'wp-settings-api'),
+                \esc_html__('Browse media', 'wp-settings-api')
             ),
             $output
         );
@@ -315,7 +411,7 @@ value="%3$s"%4$s>',
         );
 
         foreach ($field->getOptions() as $key => $label) {
-            $view = isset($args['show_key_value']) && true === $args['show_key_value'] ? $key : $label;
+            $view = isset($args['show_key_value']) && $args['show_key_value'] === true ? $key : $label;
             $output .= sprintf(
                 '<option value="%1$s"%2$s>%3$s</option>',
                 esc_attr($key),
@@ -420,7 +516,7 @@ value="%3$s"%4$s>',
         $editor_settings = array_merge($editor_settings, $field->getOptions());
 
         \ob_start();
-        \wp_editor($value, $field->getSectionId() . '-' . $field->getId(), $editor_settings);
+        \wp_editor($value ?? '', $field->getSectionId() . '-' . $field->getId(), $editor_settings);
 
         $output .= \ob_get_clean();
         $output .= '</div>';
@@ -428,6 +524,48 @@ value="%3$s"%4$s>',
 
         echo $output; // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
     }
+
+    /**
+     * Renders a repeater field.
+     * @param array $args Array of Field object parameters
+     * @throws \Exception
+     * phpcs:disable SlevomatCodingStandard.Classes.MethodSpacing.IncorrectLinesCountBetweenMethods
+     */
+    public function repeater(array $args): void
+    {
+        $field = $this->getSettingFieldObject($args);
+        $fields = $field->getFields();
+        if (!is_array($fields)) {
+            return;
+        }
+
+        $output = '<div class="FieldType_repeater">';
+        $output .= '<div data-repeatable>';
+        $output .= \sprintf(
+            '<p class="FieldType_repeater__header"><a href="javascript:;" class="alignright button-secondary" data-remove>%s</a></p>',
+            \esc_html__('Remove', 'wp-settings-api')
+        );
+        foreach ($fields as $repeaterField) {
+            if (!$repeaterField instanceof SettingField) {
+                continue;
+            }
+
+            $output .= '<div class="repeater-wrap">';
+            \ob_start();
+            $this->{$repeaterField->getType()}($repeaterField->toArray(), $args);
+            $output .= \ob_get_clean();
+            $output .= '</div>';
+        }
+        $output .= '</div><!-- [data-repeatable] -->';
+        $output .= \sprintf(
+            '<a href="javascript:;" class="button button-primary" data-add>%s</a>',
+            \esc_html__('Add', 'wp-settings-api')
+        );
+        $output .= '</div>';
+
+        echo $output; // phpcs:ignore WordPress.XSS.EscapeOutput.OutputNotEscaped
+    }
+
 
     /**
      * Renders a html field.
@@ -439,7 +577,7 @@ value="%3$s"%4$s>',
         $value = Options::getOption($field->getId(), $field->getSectionId(), $field->getDefault());
 
         $output = '<div class="FieldType_html">';
-        $output .= \wp_kses_post($value);
+        $output .= \wp_kses_post($value ?? '');
         $output .= '</div>';
         $output .= $this->getFieldDescription($args);
 
@@ -449,14 +587,20 @@ value="%3$s"%4$s>',
     /**
      * Renders an input field.
      * @param array $args Array of Field object parameters
+     * @param array|null $_args
      * @return string
      */
-    protected function getInputField(array $args): string
+    protected function getInputField(array $args, ?array $_args = null): string
     {
         $field = $this->getSettingFieldObject($args);
+        $group = $_args === null ? null : $this->getSettingFieldObject($_args);
         $value = !$field->isObfuscated() ?
             Options::getOption($field->getId(), $field->getSectionId(), $field->getDefault()) :
             Options::getObfuscatedOption($field->getId(), $field->getSectionId(), $field->getDefault());
+
+        if ($group) {
+            return '<!-- Repeater Groups Not Supported Yet -->';
+        }
 
         return sprintf(
             '<div class="FieldType_%1$s"><input type="%1$s" class="%2$s-text %7$s" id="%3$s[%4$s]" name="%3$s[%4$s]"
@@ -467,7 +611,8 @@ value="%5$s"%6$s></div>',
             $field->getId(),
             esc_attr($value),
             $this->getExtraFieldParams($args),
-            implode(' ',
+            implode(
+                ' ',
                 array_map('\sanitize_html_class', $field->getAttributes()['class'] ?? [])
             )
         );

@@ -1,4 +1,6 @@
-<?php declare(strict_types=1);
+<?php
+
+declare(strict_types=1);
 
 namespace Dwnload\WpSettingsApi\Api;
 
@@ -8,6 +10,7 @@ use TheFrosty\WpUtilities\Models\BaseModel;
 /**
  * Class SettingField
  * @package Dwnload\WpSettingsApi\Api
+ * phpcs:disable SlevomatCodingStandard.TypeHints.PropertyTypeHint.MissingTraversableTypeHintSpecification
  */
 class SettingField extends BaseModel
 {
@@ -28,6 +31,7 @@ class SettingField extends BaseModel
     public const SECTION_ID = 'section_id';
     public const SIZE = 'size';
     public const TYPE = 'type';
+    public const REPEATER_FIELDS = 'fields';
     public const FIELD_OBJECT = SettingField::class;
 
     /**
@@ -61,15 +65,14 @@ class SettingField extends BaseModel
      * The Fields default value.
      * @var mixed $default
      */
-    private $default;
+    private mixed $default = '';
 
     /**
      * Sets the Fields default value.
      * @param mixed $default
      * @return self
-     * phpcs:disable Inpsyde.CodeQuality.ArgumentTypeDeclaration.NoArgumentType
      */
-    public function setDefault($default): self
+    public function setDefault(mixed $default): self
     {
         $this->default = $default;
 
@@ -79,9 +82,8 @@ class SettingField extends BaseModel
     /**
      * Gets the Fields default value.
      * @return mixed
-     * phpcs:disable Inpsyde.CodeQuality.ReturnTypeDeclaration.NoReturnType
      */
-    public function getDefault()
+    public function getDefault(): mixed
     {
         return $this->default;
     }
@@ -94,8 +96,8 @@ class SettingField extends BaseModel
 
     /**
      * Sets the Fields label (description).
+     * @param string $label
      * @return self
-     * @var string $label
      */
     public function setLabel(string $label): self
     {
@@ -155,15 +157,14 @@ class SettingField extends BaseModel
      * - if null the Field type name needs to have a method in the FieldTypes class.
      * @var mixed $class_object
      */
-    private $class_object;
+    private mixed $class_object = null;
 
     /**
      * Set the Fields output object.
      * @param mixed $class_object
      * @return self
-     * phpcs:disable Inpsyde.CodeQuality.ArgumentTypeDeclaration.NoArgumentType
      */
-    public function setClassObject($class_object): self
+    public function setClassObject(mixed $class_object): self
     {
         $this->class_object = $class_object;
 
@@ -173,9 +174,8 @@ class SettingField extends BaseModel
     /**
      * Get the Fields output object.
      * @return mixed
-     * phpcs:disable Inpsyde.CodeQuality.ReturnTypeDeclaration.NoReturnType
      */
-    public function getClassObject()
+    public function getClassObject(): mixed
     {
         return $this->class_object;
     }
@@ -213,7 +213,7 @@ class SettingField extends BaseModel
      * The Fields sanitize method callback.
      * @var mixed $sanitize_callback
      */
-    private $sanitize_callback;
+    private mixed $sanitize_callback = null;
 
     /**
      * Set the Fields sanitize callback.
@@ -221,7 +221,7 @@ class SettingField extends BaseModel
      * @param mixed $sanitize
      * @return self
      */
-    public function setSanitizeCallback($sanitize): self
+    public function setSanitizeCallback(mixed $sanitize): self
     {
         $this->sanitize_callback = $sanitize;
 
@@ -232,7 +232,7 @@ class SettingField extends BaseModel
      * Get the "sanitize" callback (if set).
      * @return mixed
      */
-    public function getSanitizeCallback()
+    public function getSanitizeCallback(): mixed
     {
         return $this->sanitize_callback;
     }
@@ -314,10 +314,38 @@ class SettingField extends BaseModel
     /**
      * Get the Fields type.
      * @return string
+     * @since 2.8.1 Replace "_" & "-". Example: Type=datetime-local, Method=datetimeLocal().
      */
     public function getType(): string
     {
-        return $this->type;
+        return str_replace(['_', '-'], '', lcfirst(ucwords($this->type, '_-')));
+    }
+
+    /**
+     * Repeater fields array
+     * @var SettingField[] $fields
+     */
+    private ?array $fields = null;
+
+    /**
+     * Set the Fields input type (defaults to 'text').
+     * @param SettingField[] $fields
+     * @return self
+     */
+    public function setFields(array $fields): self
+    {
+        $this->fields = $fields;
+
+        return $this;
+    }
+
+    /**
+     * Get the Fields type.
+     * @return array|null
+     */
+    public function getFields(): ?array
+    {
+        return $this->fields;
     }
 
     /**
@@ -374,5 +402,29 @@ class SettingField extends BaseModel
     public function getAttributes(): array
     {
         return $this->attributes;
+    }
+
+    /**
+     * Get all serializable fields for toArray().
+     * @return string[]
+     */
+    public function getSerializableFields(): array
+    {
+        return [
+            self::ID,
+            self::ATTRIBUTES,
+            self::CLASS_OBJECT,
+            self::DEFAULT,
+            self::DESC,
+            self::LABEL,
+            self::NAME,
+            self::OPTIONS,
+            self::SANITIZE,
+            self::SECTION_ID,
+            self::SIZE,
+            self::TYPE,
+            self::REPEATER_FIELDS,
+            self::FIELD_OBJECT,
+        ];
     }
 }
