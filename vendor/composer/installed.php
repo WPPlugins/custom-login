@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'thefrosty/custom-login',
-        'pretty_version' => '4.1.0',
-        'version' => '4.1.0.0',
-        'reference' => '45939c4df37088152cc084ad27862e523cf01067',
+        'pretty_version' => '1.0.0+no-version-set',
+        'version' => '1.0.0.0',
+        'reference' => NULL,
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -74,9 +74,9 @@
             'dev_requirement' => false,
         ),
         'symfony/http-foundation' => array(
-            'pretty_version' => 'v5.4.31',
-            'version' => '5.4.31.0',
-            'reference' => 'f84fd4fd8311a541ceb2ae3f257841d002450a90',
+            'pretty_version' => 'v5.4.32',
+            'version' => '5.4.32.0',
+            'reference' => 'cbcd80a4c36f59772d62860fdb0cb6a38da63fd2',
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/http-foundation',
             'aliases' => array(),
@@ -101,9 +101,9 @@
             'dev_requirement' => false,
         ),
         'thefrosty/custom-login' => array(
-            'pretty_version' => '4.1.0',
-            'version' => '4.1.0.0',
-            'reference' => '45939c4df37088152cc084ad27862e523cf01067',
+            'pretty_version' => '1.0.0+no-version-set',
+            'version' => '1.0.0.0',
+            'reference' => NULL,
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
