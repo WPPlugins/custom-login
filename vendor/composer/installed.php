@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'thefrosty/custom-login',
-        'pretty_version' => '4.0.11',
-        'version' => '4.0.11.0',
-        'reference' => '30492df7809d05ed20fd5054256d3946041bd69e',
+        'pretty_version' => '4.0.12',
+        'version' => '4.0.12.0',
+        'reference' => '369cd4e640e8b9c6b4421133ce030e800d15d543',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -20,9 +20,9 @@
             'dev_requirement' => false,
         ),
         'johnbillion/args' => array(
-            'pretty_version' => '1.8.0',
-            'version' => '1.8.0.0',
-            'reference' => '8fa173a4d830ef2ce2f22679d3d09eb03bea95a9',
+            'pretty_version' => '1.9.0',
+            'version' => '1.9.0.0',
+            'reference' => '78dd8408f61960784982fb55efd8b1bc88d4584c',
             'type' => 'library',
             'install_path' => __DIR__ . '/../johnbillion/args',
             'aliases' => array(),
@@ -49,9 +49,9 @@
             'dev_requirement' => false,
         ),
         'thefrosty/custom-login' => array(
-            'pretty_version' => '4.0.11',
-            'version' => '4.0.11.0',
-            'reference' => '30492df7809d05ed20fd5054256d3946041bd69e',
+            'pretty_version' => '4.0.12',
+            'version' => '4.0.12.0',
+            'reference' => '369cd4e640e8b9c6b4421133ce030e800d15d543',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
