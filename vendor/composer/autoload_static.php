@@ -15,88 +15,88 @@ class ComposerStaticInitf62e2869c8a073942809daa8010715df
     );
 
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'T' =>
         array (
             'TheFrosty\\WpUtilities\\' => 22,
             'TheFrosty\\CustomLogin\\' => 22,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Php83\\' => 23,
             'Symfony\\Polyfill\\Mbstring\\' => 26,
             'Symfony\\Component\\HttpFoundation\\' => 33,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psr\\Container\\' => 14,
             'PostTypes\\' => 10,
         ),
-        'D' => 
+        'D' =>
         array (
             'Dwnload\\WpSettingsApi\\' => 22,
             'Dwnload\\EddSoftwareLicenseManager\\' => 34,
         ),
-        'C' => 
+        'C' =>
         array (
             'Composer\\Installers\\' => 20,
         ),
-        'A' => 
+        'A' =>
         array (
             'Args\\' => 5,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'TheFrosty\\WpUtilities\\' => 
+        'TheFrosty\\WpUtilities\\' =>
         array (
             0 => __DIR__ . '/..' . '/thefrosty/wp-utilities/src',
         ),
-        'TheFrosty\\CustomLogin\\' => 
+        'TheFrosty\\CustomLogin\\' =>
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
-        'Symfony\\Polyfill\\Php83\\' => 
+        'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
+        'Symfony\\Polyfill\\Mbstring\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Component\\HttpFoundation\\' => 
+        'Symfony\\Component\\HttpFoundation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-foundation',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'PostTypes\\' => 
+        'PostTypes\\' =>
         array (
             0 => __DIR__ . '/..' . '/jjgrainger/posttypes/src',
         ),
-        'Dwnload\\WpSettingsApi\\' => 
+        'Dwnload\\WpSettingsApi\\' =>
         array (
             0 => __DIR__ . '/..' . '/dwnload/wp-settings-api/src',
         ),
-        'Dwnload\\EddSoftwareLicenseManager\\' => 
+        'Dwnload\\EddSoftwareLicenseManager\\' =>
         array (
             0 => __DIR__ . '/..' . '/dwnload/edd-software-license-manager/src',
         ),
-        'Composer\\Installers\\' => 
+        'Composer\\Installers\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/installers/src/Composer/Installers',
         ),
-        'Args\\' => 
+        'Args\\' =>
         array (
             0 => __DIR__ . '/..' . '/johnbillion/args/src',
         ),
     );
 
     public static $prefixesPsr0 = array (
-        'P' => 
+        'P' =>
         array (
-            'Pimple' => 
+            'Pimple' =>
             array (
                 0 => __DIR__ . '/..' . '/pimple/pimple/src',
             ),

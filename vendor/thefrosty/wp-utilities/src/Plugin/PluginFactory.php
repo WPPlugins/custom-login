@@ -92,6 +92,9 @@ class PluginFactory
     private static function getContainer(): ContainerInterface
     {
         $reflection = new ReflectionMethod('\Psr\Container\ContainerInterface', 'has');
+        if (PHP_VERSION_ID < 80100) {
+            $reflection->setAccessible(true);
+        }
         if ($reflection->hasReturnType() && $reflection->getReturnType()) {
             return new Container(); // ContainerInterface >= 2.0.0
         }
