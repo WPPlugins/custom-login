@@ -1079,17 +1079,17 @@
         },
         {
             "name": "thefrosty/wp-utilities",
-            "version": "v3.8.2",
-            "version_normalized": "3.8.2.0",
+            "version": "v3.8.6.1",
+            "version_normalized": "3.8.6.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thefrosty/wp-utilities.git",
-                "reference": "a1503e06873a4ff9b250d3bfce08f61aa00df1a0"
+                "reference": "e78bce9359814cf7b293271a6ec4a11199a171ad"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thefrosty/wp-utilities/zipball/a1503e06873a4ff9b250d3bfce08f61aa00df1a0",
-                "reference": "a1503e06873a4ff9b250d3bfce08f61aa00df1a0",
+                "url": "https://api.github.com/repos/thefrosty/wp-utilities/zipball/e78bce9359814cf7b293271a6ec4a11199a171ad",
+                "reference": "e78bce9359814cf7b293271a6ec4a11199a171ad",
                 "shasum": ""
             },
             "require": {
@@ -1099,7 +1099,7 @@
                 "johnbillion/args": "^2.1",
                 "php": ">=8.3",
                 "psr/container": "^2.0",
-                "symfony/http-foundation": "^7.2.1"
+                "symfony/http-foundation": "^7.3.4"
             },
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
@@ -1109,7 +1109,6 @@
                 "phpunit/php-code-coverage": "^11",
                 "phpunit/phpunit": "^11.1",
                 "pimple/pimple": "^3.5",
-                "roave/security-advisories": "dev-latest",
                 "roots/wordpress": "^6.8",
                 "slevomat/coding-standard": "^8.18",
                 "squizlabs/php_codesniffer": "^3.9",
@@ -1119,10 +1118,11 @@
                 "yoast/phpunit-polyfills": "^4.0"
             },
             "suggest": {
+                "illuminate/encryption": "Laravel level enrcyption & decryption.",
                 "jjgrainger/posttypes": "Simple WordPress custom post types.",
                 "yahnis-elsts/plugin-update-checker": "A custom update checker for WordPress plugins."
             },
-            "time": "2025-06-12T15:43:01+00:00",
+            "time": "2025-11-23T16:37:13+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1148,7 +1148,7 @@
             "description": "A library containing my standard development resources",
             "support": {
                 "issues": "https://github.com/thefrosty/wp-utilities/issues",
-                "source": "https://github.com/thefrosty/wp-utilities/tree/v3.8.2"
+                "source": "https://github.com/thefrosty/wp-utilities/tree/v3.8.6.1"
             },
             "install-path": "../thefrosty/wp-utilities"
         }

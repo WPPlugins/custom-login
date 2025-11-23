@@ -40,7 +40,7 @@ class CustomLogin extends AbstractHookProvider
     /**
      * @var string
      */
-    public const VERSION = '5.1.1';
+    public const VERSION = '5.1.2.1';
 
     /**
      * Get the API URL.
